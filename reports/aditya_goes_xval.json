@@ -1,0 +1,19 @@
+{
+  "data_source_mode": "synthetic_ogip_fixture",
+  "is_synthetic": true,
+  "instrument": "SoLEXS",
+  "utc_start": "2024-05-14 00:05:00+00:00",
+  "utc_end": "2024-05-15 00:00:00+00:00",
+  "n_aligned_points": 288,
+  "pearson_r_log": 0.9930107625221396,
+  "spearman_rho": 0.9825909560380826,
+  "best_lag_minutes": 0,
+  "max_xcorr": 0.9930107625221395,
+  "slope": 0.7498596953876155,
+  "intercept": 8.182198442195844,
+  "r2_score": 0.9860703744848008,
+  "matched_flares": 3,
+  "goes_only_flares": 4,
+  "aditya_only_faint_events": 0,
+  "agreement_rate": 0.42857142857142855
+}

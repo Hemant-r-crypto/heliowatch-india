@@ -1,0 +1,27 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Data files (keep .gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*.parquet
+
+# Environment and OS files
+.env
+.DS_Store
+Thumbs.db
+
+# Model binaries
+*.joblib
+*.pkl

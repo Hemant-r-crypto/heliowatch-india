@@ -1,0 +1,57 @@
+project:
+  name: HelioWatch India
+  random_seed: 42
+
+noaa:
+  goes_xrays_7d_url: "https://services.swpc.noaa.gov/json/goes/primary/xrays-7-day.json"
+  timeout_seconds: 30
+  max_retries: 3
+  backoff_factor: 1.5
+
+channels:
+  short: "0.05-0.4nm"
+  long: "0.1-0.8nm"
+
+flare_thresholds_wm2:
+  A: 0.0
+  B: 1.0e-7
+  C: 1.0e-6
+  M: 1.0e-5
+  X: 1.0e-4
+
+paths:
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  goes_live_parquet: "data/processed/goes_live_7d.parquet"
+  figures_dir: "reports/figures"
+  goes_7d_plot: "reports/figures/goes_7day_xrays.png"
+
+historical_goes16:
+  avg1m_base_url: "https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes16/l2/data/xrsf-l2-avg1m_science/"
+  avg1m_files:
+    - "sci_xrsf-l2-avg1m_g16_y2021_v2-2-2.nc"
+    - "sci_xrsf-l2-avg1m_g16_y2022_v2-2-2.nc"
+    - "sci_xrsf-l2-avg1m_g16_y2023_v2-2-2.nc"
+    - "sci_xrsf-l2-avg1m_g16_y2024_v2-2-2.nc"
+    - "sci_xrsf-l2-avg1m_g16_y2025_v2-2-2.nc"
+  flsum_url: "https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes16/l2/data/xrsf-l2-flsum_science/sci_xrsf-l2-flsum_g16_s20170209_e20250407_v2-2-2.nc"
+  raw_dir: "data/raw/goes16"
+  xrs_5min_parquet: "data/processed/goes16_xrs_5min_2021_2025.parquet"
+  flares_parquet: "data/processed/goes16_flares_2021_2025.parquet"
+  labeled_5min_parquet: "data/processed/goes16_labeled_5min.parquet"
+  resample_rule: "5min"
+  horizon_hours: 24
+  splits:
+    train_start: "2021-01-01T00:00:00Z"
+    train_end: "2023-12-31T23:59:59Z"
+    val_start: "2024-01-03T00:00:00Z"
+    val_end: "2024-08-31T23:59:59Z"
+    test_start: "2024-09-03T00:00:00Z"
+    test_end: "2025-04-06T23:59:59Z"
+
+aditya_l1:
+  raw_dir: "data/raw/aditya"
+  processed_path: "data/processed/aditya_goes_aligned.parquet"
+  xval_report_path: "reports/aditya_goes_xval.json"
+  flare_match_tolerance_min: 15
